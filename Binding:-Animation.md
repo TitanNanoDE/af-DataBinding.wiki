@@ -1,14 +1,14 @@
 The animation binding expects an object expression:
 
-```
+```js
 { animationName: animationCondition }
 ```
 
 When the animation condition expression resolved to `true`, the `animationName` function will be called. 
 The expected function signature for an animation is as follows:
 
-```
-function(element, scope) => Promise
+```js
+(element, scope) => Promise
 ```
 
 Once the returned promise resolves, the animation is considered done.
@@ -17,7 +17,7 @@ The animation binding is completely compatible with the [Web Animations API](htt
 
 Examples:
 
-```
+```js
 {
     closeAnimation(element) {
         return new Promise((resolve) => {
@@ -29,7 +29,7 @@ Examples:
 }
 ```
 
-```
+```js
 {
     closeAnimation(element) {
         const animation = element.animate(...);
